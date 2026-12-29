@@ -1,0 +1,17 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#ececf2);--soft:light-dark(#5a5a66,#a9abbb);--accent:light-dark(#1d2bd8,#97a0ff);--alt:light-dark(#eef0fb,#151729);--line:light-dark(#c9ccdc,#363a55);--bad:light-dark(#b3141b,#ff8f8f);--ok:light-dark(#0a6b2d,#6fd992);--warn:light-dark(#805000,#f1bd5b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}.band>p{max-width:1240px}
+header{background:#1d2bd8;color:#fff}header p{font-size:17px}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 12px}h2{font-size:clamp(23px,3vw,30px);line-height:1.15;margin:0 0 8px}
+h3,label{display:block;font-size:15px;font-weight:600;margin:0 0 6px}p{margin:0 0 16px}
+.alt{background:var(--alt)}.tool{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-block:20px 12px}
+textarea{width:100%;height:320px;padding:12px;font:16px/1.45 Consolas,ui-monospace,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;resize:vertical;white-space:pre;overflow:auto}
+button{min-height:44px;margin-top:8px;padding:8px 14px;font:inherit;color:var(--accent);background:transparent;border:1px solid var(--accent);border-radius:6px;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.item{padding:12px 0;border-top:1px solid var(--line)}.item p{margin:4px 0 0}.item b{font-size:17px}
+.bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn)}.note,.item .small{font-size:14px;color:var(--soft)}
+code{font-family:Consolas,ui-monospace,monospace;font-size:.93em;overflow-wrap:anywhere}a{color:var(--accent)}header a{color:#fff}
+pre{max-height:220px;overflow:auto;margin:6px 0 14px;padding:12px;font:15px/1.5 Consolas,ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+footer{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}textarea{height:240px}}

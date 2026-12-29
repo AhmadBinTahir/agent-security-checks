@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent security checks</title>
+<meta name="description" content="Check a GitHub workflow for AI-agent actions with published advisories, and reveal hidden characters in text. Runs entirely in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <h1>Agent security checks</h1>
+  <p>Two checks for projects that use AI coding agents. What you paste stays in this browser tab: nothing is uploaded, and the page's security policy blocks it from contacting other sites.</p>
+</header>
+<main>
+<section class="band" aria-labelledby="h-wf">
+  <h2 id="h-wf">Is your workflow running a patched agent?</h2>
+  <p>Paste a file from <code>.github/workflows</code>. The check finds AI-agent actions, resolves the version or commit hash they are pinned to, and compares it with published advisories.</p>
+  <div class="tool">
+    <div><label for="wf">Workflow file</label>
+      <textarea id="wf" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <button type="button" id="wf-clear">Clear</button></div>
+    <div><h3>Result</h3><div id="wf-out" role="status" aria-live="polite">Loading advisory data…</div></div>
+  </div>
+  <p class="note" id="wf-note"></p>
+</section>
+<section class="band alt" aria-labelledby="h-tx">
+  <h2 id="h-tx">What is hiding in this text?</h2>
+  <p>Paste a command, an issue or an instructions file. The check lists terminal control sequences, invisible characters and direction overrides, and shows the text with them made visible.</p>
+  <div class="tool">
+    <div><label for="tx">Text</label>
+      <textarea id="tx" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <button type="button" id="tx-sample">Load an example with hidden characters</button> <button type="button" id="tx-clear">Clear</button></div>
+    <div><h3>Result</h3><div id="tx-out" role="status" aria-live="polite"></div></div>
+  </div>
+</section>
+</main>
+<footer class="band">
+  <p>A clean result means these checks found nothing. It does not prove that a workflow or a text is safe. Browsers may alter some control characters when you paste.</p>
+  <p>Made by Ahmad Bin Tahir. The same checks for your terminal and CI: <a href="https://github.com/AhmadBinTahir/pinlag">pinlag</a> and <a href="https://github.com/AhmadBinTahir/termveil">termveil</a>.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
